@@ -25,6 +25,8 @@ assert.equal(manifest.display,'standalone')
 assert.equal(manifest.start_url,'./')
 assert.equal(manifest.scope,'./')
 const sw=read('docs/sw.js')
+const revision=page.match(/<meta name="hanip-build" content="([a-f0-9]{20})">/)[1]
+assert.ok(sw.includes(revision))
 assert.ok(sw.includes(createHash('sha256').update(page).digest('hex')))
 const origin='https://monamiko.github.io'
 for(const path of ['/hanip-english/','/another-project/']){
@@ -58,7 +60,40 @@ for(const path of ['/hanip-english/','/another-project/']){
  assert.equal(await(await get(scope+'index.html')).text(),page)
  for(const url of [origin+'/tonemi/',origin+'/',scope+'recent.json','https://www.youtube.com/',scope+'?token=123'])assert.equal(get(url),undefined)
  let ready
- await lifecycle('message',{data:'HANIP_CHECK',ports:[{postMessage:r=>{ready=r.ok}}]})
+ await lifecycle('message',{data:'HANIP_CHECK',ports:[{postMessage:r=>{ready=r.ok&&r.build===revision}}]})
  assert.equal(ready,true)
 }
 console.log('137 bilingual examples and voices verified. Offline navigation and isolated project caches passed.')
+
+// Guide text is bundled with its source phrase. The static reader and the app
+// must both work without an API or a separate guide download.
+const collected=new Set(rows.flatMap(v=>v.phrases.map(p=>p.en.toLowerCase())))
+let examples=0, guides=0
+const reader=page.split('<script id="hanip-audio"')[0]
+for(const row of rows) for(const p of row.phrases){
+ const g=p.guide
+ assert.ok(g?.cue&&p.en.includes(g.cue),p.en)
+ assert.ok(g.why.length>40&&/[가-힣]/.test(g.why),p.en)
+ assert.ok(reader.includes(g.why)&&inline.includes(g.why),p.en)
+ assert.equal(g.examples.length,2,p.en)
+ if(g.source){
+  assert.ok(g.source.label)
+  assert.equal(new URL(g.source.url).protocol,'https:')
+  assert.ok(reader.includes(g.source.url))
+ }
+ for(const e of g.examples){
+  assert.match(e.en,/[A-Za-z]/)
+  assert.ok(e.en.toLowerCase().includes((e.cue??g.cue).toLowerCase()),e.en)
+  assert.match(e.ko,/[가-힣]/)
+  assert.ok(reader.includes(e.en)&&reader.includes(e.ko),e.en)
+  assert.ok(inline.includes(e.en.split('\n')[0]),e.en)
+  assert.ok(!collected.has(e.en.toLowerCase()),e.en)
+  collected.add(e.en.toLowerCase())
+  examples++
+ }
+ guides++
+}
+assert.equal(guides,137)
+assert.equal(examples,274)
+assert.equal(reader.match(/<details>/g)?.length,guides)
+console.log('All 137 explanations and 274 distinct bilingual examples are available offline.')

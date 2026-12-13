@@ -6,6 +6,7 @@ import {readUpdates} from '../lib/updates'
 import base from '../lib/lessons.json'
 import extraLessons from '../lib/bonus.json'
 import {MobileInfo,MobileStatus,useMobile} from './mobile'
+import {PhraseGuide,type SpokenLine} from './PhraseGuide'
 import {Drawing} from './drawings'
 type Card=Phrase&{key:string,l:Lesson}
 const voiced=new Map([...base,...extraLessons].flatMap(l=>l.phrases.map((p,i)=>[l.id+'-'+i,p.en] as const)))
@@ -77,10 +78,10 @@ export default function Home(){
   if(a){a.pause();a.removeAttribute('src');a.load()}
   setSaying('')
  }
- function synth(c:Card,speed:number){
+ function synth(c:SpokenLine,speed:number){
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
    setSaying('')
-   return toast(voiced.get(c.key)===c.en?'음성 파일을 재생하지 못했어요. 저장한 학습 파일을 Chrome으로 열어 주세요.':'직접 추가한 문장은 영어 음성이 설정된 Chrome에서 들을 수 있어요.')
+   return toast(voiced.get(c.key)===c.en?'음성 파일을 재생하지 못했어요. 저장한 학습 파일을 Chrome으로 열어 주세요.':'예문을 들으려면 영어 음성을 지원하는 브라우저에서 열어 주세요.')
   }
   const u=new SpeechSynthesisUtterance(c.en);u.lang='en-US';u.rate=speed
   const voice=window.speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-US'&&v.localService)
@@ -89,7 +90,7 @@ export default function Home(){
   u.onerror=()=>{if(speaker.current===u){setSaying('');toast('휴대폰에 영어 음성이 설치되어 있는지 확인해 주세요.')}}
   setSaying(c.key);speaker.current=u;window.speechSynthesis.speak(u)
  }
- function speak(c:Card,speed=1){
+ function speak(c:SpokenLine,speed=1){
   const already=saying===c.key&&speedRef.current===speed
   cancel();if(already)return
   speedRef.current=speed
@@ -143,6 +144,9 @@ export default function Home(){
    <div className="sub">{l.date&&<>{l.date.replaceAll('-','.')}<i/></>}{l.phrases.length?'표현 '+l.phrases.length+'개':'표현 직접 추가'}</div>
   </div></button>
  }
+ function explanation(c:Card) {
+  return <PhraseGuide key={c.key} card={c} speak={speak} saying={saying} stop={cancel} showVideo={mobile.online}/>
+ }
  function showCards(list:Card[],studying:boolean){
   return <div className="expressions">{list.map(c=>{
    const done=state.done.includes(c.key),hidden=studying&&hide&&!shown.includes(c.key)
@@ -154,7 +158,9 @@ export default function Home(){
    <div className="cardFoot">
    {studying&&c.at>0&&!noVideo&&<button className="textlink cue" onClick={()=>play(c.at)}><CirclePlay size={16}/>구간 {seconds(c.at)}</button>}<button className="textlink" onClick={()=>speak(c,.76)}><Headphones size={16}/>{saying===c.key&&speedRef.current===.76?'재생 중지':'느리게 듣기'}</button>
    <button className={'learned '+(done?'complete':'')} aria-pressed={done} onClick={()=>update({done:toggle(state.done,c.key)})}><CircleCheck size={18} fill={done?'#20815e':'none'} color={done?'white':'currentColor'}/>{done?'익혔어요':'학습 완료'}</button>
-   </div></article>
+   </div>
+   {!hidden&&explanation(c)}
+   </article>
   })}</div>
  }
  function addVideos(list:Lesson[],method:'live'|'file'='live',checked=''){
@@ -228,8 +234,8 @@ export default function Home(){
    {lesson.hints?.length?<div className="chapters"><h3>영상 설명의 주요 구간</h3>{lesson.hints.map((h,i)=><div className="line" key={i}><button className="textlink" onClick={()=>play(h.at)}>{seconds(h.at)} {h.text}</button><button className="icon" aria-label="이 구간 표현 추가" onClick={()=>editor(h.text,h.at)}><Plus size={17}/></button></div>)}</div>:null}
   </aside>
   <div className="studyArea"><div className="line"><h2>연습 표현 <em>{ordered.filter(c=>state.done.includes(c.key)).length}/{ordered.length}</em></h2>
-  {!!ordered.length&&<button className="textlink" onClick={()=>{setHide(!hide);setShown([])}}>{hide?<Eye size={18}/>:<EyeOff size={18}/>}{hide?'영어 보기':'영어 가리기'}</button>}</div>
-  <p className="info">{lesson.extra&&!extraLessons.some(l=>l.id===open)?'직접 추가한 표현은 내 표현장과 복습 퀴즈에도 반영됩니다.':'영상 주제를 바탕으로 만든 연습용 예문입니다.'}</p>
+  {!!ordered.length&&<button className="textlink" onClick={()=>{cancel();setHide(!hide);setShown([])}}>{hide?<Eye size={18}/>:<EyeOff size={18}/>}{hide?'영어 보기':'영어 가리기'}</button>}</div>
+  <p className="info">{lesson.extra&&!extraLessons.some(l=>l.id===open)?'직접 추가한 표현은 내 표현장과 복습 퀴즈에도 반영됩니다.':'영상 주제를 바탕으로 한입영어에서 만든 해설과 예문입니다.'}</p>
   {showCards(ordered,true)}
   <button className="addBar" onClick={()=>editor()}><Plus size={19}/>표현 직접 추가</button>
   {!ordered.length&&<button className="bordered" onClick={()=>update({viewed:toggle(state.viewed,open)})}><Check size={18}/>{isDone(lesson)?'영상 학습 완료 취소':'영상 학습 완료'}</button>}
@@ -243,6 +249,7 @@ export default function Home(){
    <img className="friend" src="/friend.svg" alt=""/>
    <div className="counter"><button aria-label="이전 표현" onClick={()=>{cancel();setIdx((idx+starters.length-1)%starters.length)}}><ChevronLeft size={19}/></button><span>{idx+1} <b>/</b> {starters.length}</span><button aria-label="다음 표현" onClick={()=>{cancel();setIdx((idx+1)%starters.length)}}><ChevronRight size={19}/></button></div>
   </section>
+  {explanation(hero)}
   <MobileStatus m={mobile} open={()=>setModal('phone')}/>
   <section className="block"><div className="line sectionHead"><h2>상황별 학습</h2><button className="more" onClick={()=>go(1)}><LayoutGrid size={17}/> 전체 영상 보기</button></div>
    <div className="situation">{cats.map((name,i)=>{
@@ -266,7 +273,7 @@ export default function Home(){
   <div className="line title"><h1>내 표현장 <em>{favorites.length}</em></h1>{favorites.length>0&&searchBox()}</div>
   {!favorites.length?<Empty title="기억하고 싶은 표현을 모아 보세요" desc="학습 중에 북마크를 누르면 여기에 저장됩니다." click={()=>go(1)} button="영상에서 표현 찾기"/>:<><div className="line filters">{options(cat,setCat)}<button className="primary" onClick={()=>go(3,-2)}><GraduationCap size={19}/>저장한 표현 퀴즈</button></div>
   {favFiltered.length?showCards(favFiltered,false):<Empty title="표현을 찾지 못했어요" desc="검색어 또는 상황을 바꿔 보세요." button="전체 저장 표현 보기" click={()=>go(2)}/>}</>}
- </div>:<Quiz key={quizKey} cards={cards} favorites={favorites} start={cat} go={go} speak={speak} save={save} stop={cancel} saved={state.saved}/>}
+ </div>:<Quiz explanation={explanation} key={quizKey} cards={cards} favorites={favorites} start={cat} go={go} speak={speak} save={save} stop={cancel} saved={state.saved}/>}
  </main>
  <footer className="wrap"><button className="more" onClick={()=>setModal('phone')}><BookOpen size={16}/>오프라인 학습</button><a href={channelPage} target="_blank" rel="noopener"><Tube/> 구슬쌤 @kuseul_ssam</a><p>개인 학습용 비공식 앱 · 학습 기록은 이 브라우저에 저장됩니다.</p></footer>
  {modal==='phone'&&<Modal title="휴대폰에서 학습하기" close={()=>setModal('')}><MobileInfo m={mobile}/></Modal>}
@@ -298,7 +305,7 @@ export default function Home(){
  </>
 }
 type Exam={card:Card,choices:string[]}
-function Quiz({cards,favorites,start,go,speak,save,stop,saved}:{cards:Card[],favorites:Card[],start:number,go:(p:number,i?:number)=>void,speak:(c:Card)=>void,save:(c:Card)=>void,stop:()=>void,saved:string[]}){
+function Quiz({cards,favorites,start,go,speak,save,stop,saved,explanation}:{explanation:(card:Card)=>ReactNode,cards:Card[],favorites:Card[],start:number,go:(p:number,i?:number)=>void,speak:(c:Card)=>void,save:(c:Card)=>void,stop:()=>void,saved:string[]}){
  const [group,setGroup]=useState(start),[mode,setMode]=useState(0),[list,setList]=useState<Exam[]>([]),[i,setI]=useState(0),[ans,setAns]=useState(''),[mistakes,setMistakes]=useState<Card[]>([])
  const pool=group===-2?favorites:group===-1?cards:cards.filter(c=>c.l.cat===group)
  const current=list[i]
@@ -322,6 +329,6 @@ function Quiz({cards,favorites,start,go,speak,save,stop,saved}:{cards:Card[],fav
  <progress value={i+1} max={list.length}/><p>{mode?'다음 뜻에 맞는 영어 표현을 고르세요.':'다음 표현의 뜻을 고르세요.'}</p>
  <div className="group"><h2>{mode?current.card.ko:current.card.en}</h2>{(!mode||ans)&&<button className="icon" aria-label="발음 듣기" onClick={()=>speak(current.card)}><Volume2/></button>}</div>
  <div className="choices">{current.choices.map((a,j)=><button key={j} disabled={!!ans} className={ans?(answer===a?'correct':ans===a?'wrong':''):''} onClick={()=>{setAns(a);if(a!==answer)setMistakes([...mistakes,current.card])}}><span>{j+1}</span>{a}</button>)}</div>
- {ans&&<><div role="status" className="line"><strong>{ans===answer?'정답이에요!':'정답을 확인해 보세요.'}</strong><button className="textlink" onClick={()=>save(current.card)}><Bookmark size={18} fill={saved.includes(current.card.key)?'currentColor':'none'}/>{saved.includes(current.card.key)?'저장됨':'저장'}</button></div><p>{answer}</p><button className="primary" onClick={()=>{stop();setAns('');setI(i+1)}}>{i===list.length-1?'결과 보기':'다음 문제'}</button></>}
+ {ans&&<><div role="status" className="line"><strong>{ans===answer?'정답이에요!':'정답을 확인해 보세요.'}</strong><button className="textlink" onClick={()=>save(current.card)}><Bookmark size={18} fill={saved.includes(current.card.key)?'currentColor':'none'}/>{saved.includes(current.card.key)?'저장됨':'저장'}</button></div><p>{answer}</p>{explanation(current.card)}<button className="primary" onClick={()=>{stop();setAns('');setI(i+1)}}>{i===list.length-1?'결과 보기':'다음 문제'}</button></>}
  </section>}</div>
 }

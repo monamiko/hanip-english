@@ -2,7 +2,13 @@ export const channel='UC7k5xDVLrRNQMrdlNHx8IQQ'
 export const channelPage='https://www.youtube.com/@kuseul_ssam/videos'
 export const feed='https://www.youtube.com/feeds/videos.xml?channel_id='+channel
 export const cats=['프레젠테이션','회의·협상','비즈니스 이메일','전화·일정','스몰토크','여행·일상']
-export type Phrase={en:string,ko:string,at:number}
+export type Guide={
+ cue:string
+ why:string
+ examples:{en:string,ko:string,cue?:string}[]
+ source?:{label:string,url:string}
+}
+export type Phrase={en:string,ko:string,at:number,guide?:Guide}
 export type Lesson={id:string,cat:number,title:string,source:string,note:string,date:string,phrases:Phrase[],extra?:boolean,hints?:{text:string,at:number}[]}
 export const watch=(id:string,at=0)=>'https://www.youtube.com/watch?v='+id+(at?'&t='+at+'s':'')
 export function youtubeId(s:string){

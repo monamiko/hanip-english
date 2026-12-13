@@ -10,12 +10,41 @@
       {
         "en": "I was wondering if we could reschedule.",
         "ko": "혹시 일정을 다시 잡을 수 있을까 해서요.",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "I was wondering if we could",
+          "why": "I was wondering은 생각해 보던 일을 조심스레 꺼내는 말이에요. if는 여기서 ‘가능할지’를 뜻해요. 과거형 was와 could로 거리를 두면 지금 하는 부탁도 덜 직접적으로 들려요.",
+          "examples": [
+            {
+              "en": "I was wondering if we could meet next week.",
+              "ko": "혹시 다음 주에 만날 수 있을까 해서요."
+            },
+            {
+              "en": "I was wondering if I could check out a little later.",
+              "ko": "혹시 조금 늦게 체크아웃할 수 있을까 해서요.",
+              "cue": "I was wondering if I could"
+            }
+          ]
+        }
       },
       {
         "en": "We might need a little more time.",
         "ko": "시간이 조금 더 필요할 것 같아요.",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "might need a little more",
+          "why": "might는 그럴 가능성이 있다는 뜻이고 a little은 추가로 필요한 양을 작게 표현해요. 두 가지를 함께 쓰면 상대에게 시간 연장이 필요할 수도 있다고 조심스럽게 예고할 수 있어요.",
+          "examples": [
+            {
+              "en": "We might need a little more space.",
+              "ko": "공간이 조금 더 필요할 것 같아요."
+            },
+            {
+              "en": "I might need a little more help with this form.",
+              "ko": "이 양식을 작성하는 데 도움이 조금 더 필요할 것 같아요."
+            }
+          ]
+        }
       }
     ],
     "extra": true
@@ -31,12 +60,42 @@
       {
         "en": "I hear you. The deadline is tight.",
         "ko": "무슨 말씀인지 알겠어요. 일정이 촉박하죠.",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "I hear you",
+          "why": "상대가 어려움을 말한 직후의 I hear you는 그 입장을 이해한다는 신호예요. 뒤에서 deadline이 tight하다고 구체적으로 짚어 주니 무엇에 공감하는지 드러나요. tight는 시간에 여유가 없다는 뜻이에요.",
+          "examples": [
+            {
+              "en": "I hear you. The budget is tight.",
+              "ko": "이해해요. 예산이 빠듯하죠."
+            },
+            {
+              "en": "I hear you. That commute sounds exhausting.",
+              "ko": "무슨 말인지 알겠어. 그렇게 출퇴근하면 정말 지치겠다."
+            }
+          ]
+        }
       },
       {
         "en": "I hear you, and I appreciate your honesty.",
         "ko": "심정 이해해요. 솔직하게 말씀해 주셔서 감사합니다.",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "I appreciate your honesty",
+          "why": "I hear you로 상대의 입장을 이해했다고 먼저 알려요. 이어서 appreciate 뒤에 고맙게 생각하는 점을 명사로 넣어요. honesty를 쓰면 어려운 얘기를 솔직하게 해 준 태도에 감사하는 말이 돼요.",
+          "examples": [
+            {
+              "en": "I hear you, and I appreciate your feedback.",
+              "ko": "말씀 이해했습니다. 의견을 주셔서 감사합니다.",
+              "cue": "I appreciate your feedback"
+            },
+            {
+              "en": "I appreciate you being honest with me.",
+              "ko": "저한테 솔직하게 이야기해 줘서 고마워요.",
+              "cue": "I appreciate you being honest"
+            }
+          ]
+        }
       }
     ],
     "extra": true
@@ -52,12 +111,41 @@
       {
         "en": "What did you get up to over the weekend?",
         "ko": "주말에는 뭐 하셨어요?",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "get up to",
+          "why": "get up to는 일상 대화에서 뭘 하며 시간을 보냈는지 묻는 표현이에요. 과거를 나타내는 did가 앞에 있으니 get은 원형으로 써요. over the weekend는 주말 동안을 뜻해요.",
+          "examples": [
+            {
+              "en": "What did you get up to last night?",
+              "ko": "어젯밤에는 뭐 했어요?"
+            },
+            {
+              "en": "What do you usually get up to on your days off?",
+              "ko": "쉬는 날에는 보통 뭐 하세요?"
+            }
+          ]
+        }
       },
       {
         "en": "How did that go?",
         "ko": "그건 어떻게 됐어요?",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "How did that go",
+          "why": "여기서 go는 일이 진행되거나 끝나는 양상을 나타내요. that으로 상대가 방금 말한 일을 받아서 과정이나 결과가 어땠는지 물어요. 바로 앞 이야기를 이어 가기 좋은 짧은 질문이에요.",
+          "examples": [
+            {
+              "en": "How did the interview go?",
+              "ko": "면접은 어떻게 됐어요?",
+              "cue": "How did the interview go"
+            },
+            {
+              "en": "I tried my first dance class. — How did that go?",
+              "ko": "처음으로 댄스 수업을 들어 봤어. — 어땠어?"
+            }
+          ]
+        }
       }
     ],
     "extra": true
@@ -73,12 +161,42 @@
       {
         "en": "I have an in at that company.",
         "ko": "그 회사에 연결해 줄 지인이 있어요.",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "have an in",
+          "why": "an이 붙은 in은 여기서 안으로 들어갈 통로나 연줄을 뜻하는 명사예요. at 뒤에는 연결된 곳을 넣어요. 그곳에 접근할 수 있는 인맥이 있다는 뜻이라 격식 있는 소개보다는 편한 대화에 어울려요.",
+          "examples": [
+            {
+              "en": "I have an in at the local radio station.",
+              "ko": "지역 라디오 방송국에 아는 사람이 있어요."
+            },
+            {
+              "en": "Do you have an in with the organizers?",
+              "ko": "주최 측에 연결해 줄 지인이 있나요?"
+            }
+          ]
+        }
       },
       {
         "en": "Would you mind introducing us?",
         "ko": "저희를 소개해 주실 수 있을까요?",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "Would you mind introducing us",
+          "why": "mind 뒤에 행동을 넣을 때는 -ing를 써요. introduce us는 나와 상대를 서로 소개해 달라는 뜻이에요. 누구에게 소개받고 싶은지 명시하려면 introduce me to 다음에 이름을 붙여요.",
+          "examples": [
+            {
+              "en": "Would you mind introducing me to your colleague?",
+              "ko": "동료분께 저를 소개해 주시겠어요?",
+              "cue": "Would you mind introducing me"
+            },
+            {
+              "en": "Would you mind introducing me to your friends?",
+              "ko": "친구들에게 저를 소개해 줄래요?",
+              "cue": "Would you mind introducing me"
+            }
+          ]
+        }
       }
     ],
     "extra": true
@@ -94,12 +212,41 @@
       {
         "en": "I'd like to point out one difference.",
         "ko": "차이점 하나를 짚어 드리겠습니다.",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "point out",
+          "why": "손가락으로 한 곳을 가리켜 눈에 띄게 하는 장면을 떠올리세요. point out은 상대가 주목할 부분을 말로 알려 주는 거예요. I’d like to를 붙여 이제 그 차이를 짚겠다고 예고해요.",
+          "examples": [
+            {
+              "en": "I'd like to point out one important detail.",
+              "ko": "중요한 세부 사항 한 가지를 짚어 드리겠습니다."
+            },
+            {
+              "en": "She pointed out a mistake on my ticket.",
+              "ko": "그분이 제 표에 잘못된 부분을 알려 주셨어요.",
+              "cue": "pointed out"
+            }
+          ]
+        }
       },
       {
         "en": "Let's go over the numbers together.",
         "ko": "수치를 함께 살펴보겠습니다.",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "go over",
+          "why": "go over는 이미 있는 내용 위를 하나씩 짚어 가며 검토하는 느낌이에요. the numbers는 서로 알고 있는 수치 자료를 뜻해요. Let’s와 together를 함께 써서 같이 확인하자고 제안해요.",
+          "examples": [
+            {
+              "en": "Let's go over the test results together.",
+              "ko": "시험 결과를 함께 검토해 봅시다."
+            },
+            {
+              "en": "Can we go over the directions one more time?",
+              "ko": "가는 길을 한 번만 더 확인해 볼까요?"
+            }
+          ]
+        }
       }
     ],
     "extra": true
@@ -115,12 +262,42 @@
       {
         "en": "Which team are you on?",
         "ko": "어느 팀에서 일하세요?",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "Which team are you on",
+          "why": "미국 영어에서는 팀의 일원이라고 할 때 on a team을 써요. You’re on the sales team에서 소속 팀을 묻는 which team을 앞으로 보내면 on이 끝에 남아요. 직장에서는 담당 조직을 묻는 말이에요.",
+          "examples": [
+            {
+              "en": "Which project team are you on?",
+              "ko": "어느 프로젝트 팀 소속이세요?",
+              "cue": "Which project team are you on"
+            },
+            {
+              "en": "I'm on the school soccer team.",
+              "ko": "저는 학교 축구부에서 뛰어요.",
+              "cue": "on the school soccer team"
+            }
+          ]
+        }
       },
       {
         "en": "What do you enjoy most about your work?",
         "ko": "일하면서 어떤 점이 가장 즐거우세요?",
-        "at": 0
+        "at": 0,
+        "guide": {
+          "cue": "enjoy most about",
+          "why": "enjoy는 즐기다, most는 그중 가장 많이를 뜻해요. about 뒤에 일이나 활동을 넣으면 그 안에서 어떤 부분을 제일 좋아하는지 묻게 돼요. 좋아하느냐고만 물을 때보다 이야기를 이어 가기 좋아요.",
+          "examples": [
+            {
+              "en": "What do you enjoy most about teaching?",
+              "ko": "가르치면서 어떤 점이 가장 즐거우세요?"
+            },
+            {
+              "en": "What do you enjoy most about living here?",
+              "ko": "이곳에 살면서 어떤 점이 가장 좋으세요?"
+            }
+          ]
+        }
       }
     ],
     "extra": true

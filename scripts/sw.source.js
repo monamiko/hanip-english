@@ -29,7 +29,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('message',e=>{
  if(e.data!=='HANIP_CHECK'||!e.ports[0])return
  e.waitUntil((async()=>{
-  try{if(!await savedPack())await download(); e.ports[0].postMessage({ok:true,cache:CACHE})}
+  try{if(!await savedPack())await download(); e.ports[0].postMessage({ok:true,cache:CACHE,build:'__BUILD__'})}
   catch{e.ports[0].postMessage({ok:false})}
  })())
 })

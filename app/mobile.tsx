@@ -10,11 +10,28 @@ const asVoices=(s:string)=>{
  if(!data['QM9WQQ3sGrM-0'] || Object.keys(data).length<137)throw Error('incomplete')
  return data
 }
-function check(worker:ServiceWorker){
+function waitForActivation(worker:ServiceWorker){
+ return new Promise<void>((resolve,reject)=>{
+  function finish(ok:boolean){
+   clearTimeout(timer)
+   worker.removeEventListener('statechange',changed)
+   if(ok)resolve()
+   else reject(Error('course update failed'))
+  }
+  function changed(){
+   if(worker.state==='activated')finish(true)
+   else if(worker.state==='redundant')finish(false)
+  }
+  const timer=setTimeout(()=>finish(false),30000)
+  worker.addEventListener('statechange',changed)
+  changed()
+ })
+}
+function check(worker:ServiceWorker,build:string){
  return new Promise<string>((resolve,reject)=>{
   const ch=new MessageChannel()
   const deadline=setTimeout(()=>{ch.port1.close();reject(Error('timeout'))},25000)
-  ch.port1.onmessage=e=>{clearTimeout(deadline);ch.port1.close();if(e.data.ok)resolve(e.data.cache);else reject(Error('missing'))}
+  ch.port1.onmessage=e=>{clearTimeout(deadline);ch.port1.close();if(e.data.ok&&e.data.build===build)resolve(e.data.cache);else reject(Error('missing'))}
   worker.postMessage('HANIP_CHECK',[ch.port2])
  })
 }
@@ -35,7 +52,7 @@ export function useMobile(){
   return()=>{window.removeEventListener('online',up);window.removeEventListener('offline',up);window.removeEventListener('beforeinstallprompt',prepare);window.removeEventListener('appinstalled',downloaded)}
  },[])
  useEffect(()=>{
-  let active=true,timeout:ReturnType<typeof setTimeout>
+  let active=true
   async function prepare(){
    const inline=document.getElementById(packId)
    if(inline?.textContent){
@@ -45,27 +62,26 @@ export function useMobile(){
    setMode('preparing')
    try{
     if(!('serviceWorker' in navigator)||!('caches' in window))throw Error('not supported')
-    const worker=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
-    if(attempt)await worker.update()
-    const reg=await Promise.race([navigator.serviceWorker.ready,new Promise<never>((_,reject)=>{
-     timeout=setTimeout(()=>reject(Error('timeout')),28000)
-     const installing=worker.installing
-     if(installing)installing.addEventListener('statechange',()=>{if(installing.state==='redundant'&&!worker.active)reject(Error('install failed'))})
-    })])
-    clearTimeout(timeout)
-    if(!reg.active)throw Error('no worker')
-    const name=await check(reg.active)
+    const build=document.querySelector<HTMLMetaElement>('meta[name="hanip-build"]')?.content
+    if(!build)throw Error('missing build')
+    const script=new URL('./sw.js?build='+build, location.href).href
+    const reg=await navigator.serviceWorker.register(script,{scope:'./',updateViaCache:'none'})
+    if(attempt)await reg.update()
+    // The previous worker can still be serving the page while the new one downloads.
+    const worker=[reg.installing,reg.waiting,reg.active].find(w=>w?.scriptURL===script)
+    if(!worker)throw Error('missing worker')
+    await waitForActivation(worker)
+    const name=await check(worker,build)
     if(!name.startsWith('hanip.course.'))throw Error('wrong cache')
     const response=await(await caches.open(name)).match(file)
     if(!response)throw Error('missing data')
     if(active)setMode('ready')
    }catch{
-    clearTimeout(timeout)
     if(active)setMode('limited')
    }
   }
   prepare().catch(()=>{if(active)setMode('limited')})
-  return()=>{active=false;clearTimeout(timeout)}
+  return()=>{active=false}
  },[attempt])
  async function install(){
   if(!prompt)return
@@ -90,8 +106,8 @@ export function MobileStatus({m,open}:{m:Mobile,open:()=>void}){
 export function MobileInfo({m}:{m:Mobile}){
  return <div className="mobileInfo">
  <div className="packInfo"><div><CloudCheck size={21}/>오프라인 학습</div>
- <p>영어 문장과 한국어 뜻, 기본·보충 예문 137개의 발음 듣기, 내 표현장, 복습 퀴즈를 사용할 수 있어요.</p>
- <small>유튜브 재생과 새 영상 확인에는 인터넷이 필요해요. 직접 입력한 문장의 발음은 휴대폰의 영어 음성 지원 여부에 따라 달라요.</small></div>
+ <p>기본 문장 137개의 뜻과 발음, 문장별 해설과 응용 예문 274개, 내 표현장과 복습 퀴즈를 사용할 수 있어요.</p>
+ <small>유튜브 재생과 새 영상 확인에는 인터넷이 필요해요. 응용 예문과 직접 입력한 문장은 기기의 영어 음성으로 읽어요. 오프라인에서는 기기에 설치된 영어 음성이 필요해요.</small></div>
  {m.local?<><h3>저장한 파일로 공부하고 있어요</h3><p>다음에도 같은 파일을 열어 주세요. 학습 기록은 웹 앱과 자동으로 동기화되지 않아요.</p></>:<>
  {m.mode==='preparing'?<p className="group"><LoaderCircle size={18} className="spin"/>문장과 음성을 이 기기에 저장하고 있어요.</p>:m.mode==='ready'?<p className="group complete"><Check size={19}/>이 브라우저에 학습 자료를 저장했어요.</p>:<><p>이 화면에서는 오프라인 저장이 확인되지 않았어요. 아래 학습 파일을 내려받거나 Chrome으로 열어 주세요.</p><button className="textlink" onClick={m.retry}><RefreshCw size={16}/>다시 확인</button></>}
  {!m.installed&&<><h3>홈 화면에서 바로 열기</h3>{m.canInstall?<button className="primary" onClick={m.install}><Smartphone size={18}/>휴대폰에 설치</button>:<p>갤럭시에서는 이 앱을 Chrome에서 열고 오른쪽 위 ⋮ 메뉴에서 ‘홈 화면에 추가’ 또는 ‘설치’를 선택하세요. iPhone은 Safari 공유 메뉴에서 ‘홈 화면에 추가’를 누르세요.</p>}</>}
