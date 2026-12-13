@@ -1,0 +1,128 @@
+[
+  {
+    "id": "VCqd49CVsRA",
+    "date": "2026-11-19",
+    "cat": 1,
+    "title": "요청을 부드럽게 전하는 쿠션어",
+    "source": "원어민이 찐 사랑하는 쿠션어 4개",
+    "note": "단정하기 전 I think를 덧붙이거나 부탁을 질문 형태로 바꾸면 상대가 답할 여지가 생깁니다.",
+    "phrases": [
+      {
+        "en": "I was wondering if we could reschedule.",
+        "ko": "혹시 일정을 다시 잡을 수 있을까 해서요.",
+        "at": 0
+      },
+      {
+        "en": "We might need a little more time.",
+        "ko": "시간이 조금 더 필요할 것 같아요.",
+        "at": 0
+      }
+    ],
+    "extra": true
+  },
+  {
+    "id": "6YrOLXwqq0Y",
+    "date": "2026-10-18",
+    "cat": 1,
+    "title": "회의에서 상대의 걱정에 공감하기",
+    "source": "I hear you. 듣고 있어?",
+    "note": "I hear you는 상대방의 어려움이나 관점을 이해한다고 말할 때 쓸 수 있어요.",
+    "phrases": [
+      {
+        "en": "I hear you. The deadline is tight.",
+        "ko": "무슨 말씀인지 알겠어요. 일정이 촉박하죠.",
+        "at": 0
+      },
+      {
+        "en": "I hear you, and I appreciate your honesty.",
+        "ko": "심정 이해해요. 솔직하게 말씀해 주셔서 감사합니다.",
+        "at": 0
+      }
+    ],
+    "extra": true
+  },
+  {
+    "id": "D2AAiCd470s",
+    "date": "2026-10-22",
+    "cat": 4,
+    "title": "짧은 질문으로 대화 이어 가기",
+    "source": "지금 미국에서 귀에 피나도록 듣는 스몰톡 5개",
+    "note": "상대가 대답하기 부담스럽지 않은 주말 이야기부터 시작해 보세요.",
+    "phrases": [
+      {
+        "en": "What did you get up to over the weekend?",
+        "ko": "주말에는 뭐 하셨어요?",
+        "at": 0
+      },
+      {
+        "en": "How did that go?",
+        "ko": "그건 어떻게 됐어요?",
+        "at": 0
+      }
+    ],
+    "extra": true
+  },
+  {
+    "id": "DCqdQYp5CF8",
+    "date": "2026-09-03",
+    "cat": 2,
+    "title": "아는 사람을 통해 연결 부탁하기",
+    "source": "동료가 I have an in. 안에 가지고 있어?",
+    "note": "누군가와 연결될 수 있는 인맥을 언급하거나, 동료에게 소개를 부탁해 보세요.",
+    "phrases": [
+      {
+        "en": "I have an in at that company.",
+        "ko": "그 회사에 연결해 줄 지인이 있어요.",
+        "at": 0
+      },
+      {
+        "en": "Would you mind introducing us?",
+        "ko": "저희를 소개해 주실 수 있을까요?",
+        "at": 0
+      }
+    ],
+    "extra": true
+  },
+  {
+    "id": "xtU8MTpFUFE",
+    "date": "2025-10-23",
+    "cat": 0,
+    "title": "발표를 자연스럽게 이어 주는 구동사",
+    "source": "영어 고수 지름길, 구동사 공부 이렇게 시작하세요✍️",
+    "note": "발표에 어울리는 구동사를 골라 주제를 꺼내거나 핵심을 지적해 보세요.",
+    "phrases": [
+      {
+        "en": "I'd like to point out one difference.",
+        "ko": "차이점 하나를 짚어 드리겠습니다.",
+        "at": 0
+      },
+      {
+        "en": "Let's go over the numbers together.",
+        "ko": "수치를 함께 살펴보겠습니다.",
+        "at": 0
+      }
+    ],
+    "extra": true
+  },
+  {
+    "id": "cbqHCHbfiQE",
+    "date": "2025-11-25",
+    "cat": 4,
+    "title": "처음 만난 동료를 배려하는 질문",
+    "source": "미국 대기업에서 쓰지말라고 교육받는 표현 2개🚫#회사영어 #비지니스영어 #구슬쌤 #영어회화",
+    "note": "출신 배경을 단정하는 대신 함께하는 일이나 경험에 대해 물어보세요.",
+    "phrases": [
+      {
+        "en": "Which team are you on?",
+        "ko": "어느 팀에서 일하세요?",
+        "at": 0
+      },
+      {
+        "en": "What do you enjoy most about your work?",
+        "ko": "일하면서 어떤 점이 가장 즐거우세요?",
+        "at": 0
+      }
+    ],
+    "extra": true
+  }
+]
