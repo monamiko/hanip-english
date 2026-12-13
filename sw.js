@@ -2,7 +2,7 @@
 // an authenticated document, or a user's personal learning records.
 const ROOT=new URL('./',self.registration.scope)
 const CACHE_PREFIX='hanip.course.'+ROOT.pathname+'.'
-const CACHE=CACHE_PREFIX+'b758e33dde839db349e4f60a38b69e86ea88f967bec1e4c77690aa930d0165ac'
+const CACHE=CACHE_PREFIX+'892d21b7b6a384feb99462de7e63f0350ed0c63f8ac0e6e492af88dab94d7af0'
 const PACK=new URL('index.html',ROOT).href
 async function savedPack(){
  const cache=await caches.open(CACHE)
@@ -13,7 +13,7 @@ async function download(){
  if(!response.ok)throw Error('course unavailable')
  const bytes=await response.arrayBuffer()
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
- if(hash!=='b758e33dde839db349e4f60a38b69e86ea88f967bec1e4c77690aa930d0165ac')throw Error('course verification failed')
+ if(hash!=='892d21b7b6a384feb99462de7e63f0350ed0c63f8ac0e6e492af88dab94d7af0')throw Error('course verification failed')
  const cache=await caches.open(CACHE)
  await cache.put(PACK,new Response(bytes,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}}))
 }
@@ -29,7 +29,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('message',e=>{
  if(e.data!=='HANIP_CHECK'||!e.ports[0])return
  e.waitUntil((async()=>{
-  try{if(!await savedPack())await download(); e.ports[0].postMessage({ok:true,cache:CACHE,build:'eb3d3fd424a6f81092de'})}
+  try{if(!await savedPack())await download(); e.ports[0].postMessage({ok:true,cache:CACHE,build:'16c30b054c929048fb91'})}
   catch{e.ports[0].postMessage({ok:false})}
  })())
 })
