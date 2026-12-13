@@ -106,7 +106,7 @@ export function MobileStatus({m,open}:{m:Mobile,open:()=>void}){
 export function MobileInfo({m}:{m:Mobile}){
  return <div className="mobileInfo">
  <div className="packInfo"><div><CloudCheck size={21}/>오프라인 학습</div>
- <p>기본 문장 137개의 뜻과 발음, 문장별 해설과 응용 예문 274개, 내 표현장과 복습 퀴즈를 사용할 수 있어요.</p>
+ <p>기본 문장 137개의 뜻과 발음, 문장별 해설과 응용 예문 274개, 내 표현장과 복습 퀴즈를 사용할 수 있어요. 카테고리별 문장 점검과 영어로 말하기도 가능해요.</p>
  <small>유튜브 재생과 새 영상 확인에는 인터넷이 필요해요. 응용 예문과 직접 입력한 문장은 기기의 영어 음성으로 읽어요. 오프라인에서는 기기에 설치된 영어 음성이 필요해요.</small></div>
  {m.local?<><h3>저장한 파일로 공부하고 있어요</h3><p>다음에도 같은 파일을 열어 주세요. 학습 기록은 웹 앱과 자동으로 동기화되지 않아요.</p></>:<>
  {m.mode==='preparing'?<p className="group"><LoaderCircle size={18} className="spin"/>문장과 음성을 이 기기에 저장하고 있어요.</p>:m.mode==='ready'?<p className="group complete"><Check size={19}/>이 브라우저에 학습 자료를 저장했어요.</p>:<><p>이 화면에서는 오프라인 저장이 확인되지 않았어요. 아래 학습 파일을 내려받거나 Chrome으로 열어 주세요.</p><button className="textlink" onClick={m.retry}><RefreshCw size={16}/>다시 확인</button></>}

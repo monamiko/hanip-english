@@ -20,7 +20,7 @@ const chunks=(Array.isArray(r)?r:[r]).flatMap(b=>b.output).filter(x=>x.type==='c
 if(chunks.length!==1)throw Error('mobile chunk count')
 let js=chunks[0].code.replace(/<\/script/gi,'<\\/script')
 for(const f of ['favicon.svg','friend.svg'])js=js.replaceAll('/'+f,'data:image/svg+xml;base64,'+encode('assets/'+f))
-const css=read('app/globals.css')
+const css=read('app/globals.css')+'\n'+read('app/review.css')
 const cats=['프레젠테이션','회의·협상','비즈니스 이메일','전화·일정','스몰토크','여행·일상']
 function entry(p) {
  const {cue,why,examples,source}=p.guide

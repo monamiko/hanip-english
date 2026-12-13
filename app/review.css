@@ -1,0 +1,147 @@
+/* Category entry points */
+.categoryGroup{min-width:0;background:var(--tint);border-radius:var(--rad)}
+.categoryGroup .category{width:100%;border-radius:var(--rad) var(--rad) 0 0}
+.reviewShortcut{display:flex;width:100%;min-height:44px;gap:7px;padding:0 8%;justify-content:flex-start;color:var(--deep);background:#ffffff45;border-top:1px solid #30231510;border-radius:0 0 var(--rad) var(--rad);font-size:.9rem;font-weight:700}
+.reviewShortcut :last-child{margin-left:auto}
+.reviewShortcut:hover{background:#ffffff86}
+.checkLinks{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#fff6dd;border:1px solid #f7e4b4;border-radius:15px;margin:18px 0 24px;overflow:hidden}
+.checkLinks button{min-height:52px;padding:8px 15px;color:#743d14;flex:1 1 auto;font-size:.96rem;font-weight:700}
+.checkLinks button+button{border-left:1px solid #efdcb6}
+.checkLinks b{font:700 .85rem Arial,sans-serif;letter-spacing:0;background:#ffe6a8;padding:4px 7px;border-radius:9px}
+.checkLinks button:hover{background:#feedc7}
+.quizIntro .checkLinks{background:white;margin-bottom:0}
+.reviewPage{max-width:830px;margin:0 auto}
+.reviewHeading{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:25px}
+.reviewHeading h1{font-size:1.63rem}
+.reviewHeading .back{justify-self:start;margin:0;min-height:40px}
+.reviewSelectors,.reviewModes,.gradeButtons{display:flex;gap:10px}
+.reviewSelectors{margin-bottom:4px}
+.reviewSelectors .select{flex:1;min-width:0}
+.reviewSelectors select,.roundTools select{width:100%;background-color:white;height:44px;border-radius:13px;color:#342e27;font-weight:650}
+.reviewModes{position:sticky;top:0;z-index:3;border-block:10px solid white;background:#f4f3ef;gap:5px;padding:5px;border-radius:23px;box-shadow:0 0 0 2px white}
+.reviewModes:before{content:"";position:absolute;inset:-10px -2px;background:white;z-index:-1}
+.reviewModes:after{content:"";position:absolute;inset:0;background:#f4f3ef;border-radius:15px;z-index:-1}
+.reviewModes button{width:50%;min-height:44px;padding:6px;color:#6b6661;font-size:.98rem;font-weight:650;border-radius:11px}
+.reviewModes button[aria-pressed=true]{background:#2e2924;color:#fff}
+.reviewModes button[aria-pressed=true] svg{color:#ffcd62}
+.reviewPage button{touch-action:manipulation}
+.reviewPage button:focus-visible,.checkLinks button:focus-visible{outline-offset:-3px}
+.reviewBetween,.listTools,.roundTools,.roundMeta,.roundNav,.spokenStats{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.reviewBetween h2{font-size:1.13rem}
+.reviewBetween span{font-size:.86rem;color:#62584d;font-variant-numeric:tabular-nums}
+.checkSummary{margin-top:14px}
+.checkBar{display:flex;height:8px;margin:13px 0 16px;border-radius:16px;overflow:hidden;background:#f0eeeb}
+.checkBar i:first-child{background:#309376}
+.checkBar i+i{background:#ffb147}
+.checkFilters{display:flex;flex-wrap:wrap;gap:8px}
+.checkFilters button{padding:8px 14px;border-radius:24px;border:1px solid #e6e2de;min-height:40px;font-size:.91rem;gap:6px;color:#514c46}
+.checkFilters button[aria-pressed=true]{background:#fff1d8;color:#8d450d;border-color:#f1b65d;font-weight:700}
+.checkFilters b{font-variant-numeric:tabular-nums}
+.reviewHint{margin:14px 0 6px;color:#706860;font-size:.91rem}
+.listTools button,.toStart,.roundTools button,.roundNav button,.modelButtons button{min-height:42px;font-size:.9rem;font-weight:650;color:#625b54;gap:5px}
+.listTools button+button{color:#954b16}
+.reviewList{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px}
+.reviewItem,.roundCard{border-radius:19px;border:1px solid #e9e3dc;background:white;padding:20px}
+.reviewItem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.reviewText{position:relative;padding-right:48px;min-width:0}
+.lineMeta{display:flex;align-items:center;font-size:.8rem;font-weight:600;color:#756c63;gap:8px;margin-bottom:6px}
+.lineMeta small{background:#f7f4f0;border-radius:6px;color:#71675e;font-size:.73rem;padding:1px 6px}
+.lineMeta>span{font-family:Arial,sans-serif;color:#ad5518;letter-spacing:0}
+.reviewText strong,.answerModel strong{display:block;white-space:pre-line;font:700 1.15rem/1.4 Arial,sans-serif;letter-spacing:-.02em;color:#2d2723}
+.reviewText .checkListen{position:absolute;right:0;top:5px;height:40px;width:40px}
+.revealMeaning{min-height:38px;justify-content:flex-start;text-align:left;font-size:.88rem;color:#805328;gap:6px}
+.revealMeaning span{white-space:pre-line;color:#58534e;font-size:.95rem}
+.gradeButtons button{min-height:44px;border:1px solid #e7e2de;padding:8px 14px;font-size:.91rem;font-weight:650;border-radius:12px;flex:1;white-space:nowrap;color:#564e47}
+.gradeButtons .again svg{color:#b65a1a}
+.gradeButtons .yes svg{color:#167652}
+.gradeButtons .again[aria-pressed=true],.roundCard .gradeButtons .again{border-color:#f1b25f;background:#fff1d9;color:#8d3d05}
+.gradeButtons .yes[aria-pressed=true],.roundCard .gradeButtons .yes{background:#197557;border-color:#197557;color:#fff}
+.gradeButtons .yes[aria-pressed=true] svg,.roundCard .gradeButtons .yes svg{color:white}
+.noChecks{text-align:center;padding:44px 18px;background:#faf8f5;border-radius:16px}
+.noChecks svg,.roundResult>svg{color:#1b805f}
+.noChecks p{margin:10px 0 20px}
+.toStart{display:flex;margin:16px auto}
+
+/* Recall prompts */
+.speaking{scroll-margin-top:78px;max-width:670px;margin:0 auto}
+.roundTools{margin:5px 0 14px}
+.roundTools .select{max-width:calc(100% - 98px)}
+.roundTools select{font-size:.88rem}
+.roundTools>button{white-space:nowrap}
+.roundCard{text-align:center;padding:22px 28px 14px}
+.roundMeta{font-size:.85rem;color:#766b60}
+.roundMeta b{color:#994609;letter-spacing:0;font-variant-numeric:tabular-nums}
+.roundCard progress{display:block;width:100%;height:6px;margin:10px 0 24px;accent-color:#ee8929;border:0;border-radius:20px;overflow:hidden}
+.roundCard progress::-webkit-progress-bar{background:#f2efe8}
+.roundCard progress::-webkit-progress-value{background:#ed902f}
+.promptTip{color:#73675b;font-size:.91rem}
+.promptKo{white-space:pre-line;font-size:clamp(1.32rem,3vw,1.72rem);line-height:1.45;margin:14px auto 23px;max-width:540px;text-wrap:balance}
+.recordTools,.modelButtons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.recordTools button{border:1px solid #e0dbd2;min-height:43px;color:#554a41;border-radius:30px;padding:8px 16px;font-size:.9rem;font-weight:650}
+.recordTools .recording{background:#fff1ef;color:#ae3423;border-color:#edaca2}
+.voiceInfo,.lastAssessment{margin:10px auto 17px;font-size:.8rem;color:#756d66;line-height:1.6}
+.lastAssessment{scroll-margin-bottom:15px}
+.revealAnswer{width:100%;min-height:50px}
+.answerModel{padding:20px;background:#fff6de;border-radius:16px}
+.answerModel small{color:#895223;font-weight:650}
+.answerModel strong{margin-top:8px;font-size:1.32rem}
+.modelButtons{margin-top:12px;gap:16px}
+.modelButtons button{color:#784716}
+.answerModel details{font-size:.91rem;text-align:left;padding-top:12px;border-color:#eddcb6;margin-top:8px}
+.answerModel summary{color:#704215;font-weight:700}
+.answerModel p{margin:10px 0 0;color:#554b41;line-height:1.75}
+.assessTip{color:#615a53;margin:18px 0 14px;line-height:1.6;font-size:.95rem;text-wrap:pretty}
+.roundNav{margin-top:12px;border-top:1px solid #eee8e2;padding-top:7px}
+.spokenStats{margin:14px 0 0;padding:14px 16px;background:#f8f7f4;border-radius:14px;font-size:.86rem;color:#645b52;flex-wrap:wrap}
+.roundResult h2{font-size:1.31rem;margin:12px 0}
+.roundResult p{color:#716558}
+.roundResult button{display:flex;width:100%;margin:14px 0}
+.roundResult .primary{height:auto;padding-block:13px;white-space:normal}
+@media(max-width:740px){
+ .reviewItem{display:block;padding:16px}
+ .gradeButtons{margin-top:8px}
+ .reviewHeading{margin-bottom:14px}
+ .reviewHeading h1{font-size:1.34rem}
+ .reviewPage{padding-top:14px}
+ .reviewShortcut{font-size:.86rem}
+ .roundCard{padding:17px 16px 10px}
+ .lastAssessment{scroll-margin-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+ .reviewModes button{font-size:.9rem;gap:5px}
+ .reviewSelectors select{font-size:.87rem;padding-left:11px;padding-right:28px}
+ .reviewSelectors .select svg,.roundTools .select svg{right:9px}
+ .checkLinks{margin:13px 0 18px;border-radius:12px}
+ .checkLinks button{padding:8px 6px;min-height:48px;font-size:.86rem;gap:5px}
+ .checkLinks button+button svg:last-child{display:none}
+ .checkFilters{gap:5px}
+ .checkFilters button{min-height:38px;padding:6px 8px;gap:4px;font-size:.8rem;flex:1 0 auto;white-space:nowrap}
+ .checkSummary{margin-top:9px}
+ .reviewHint,.promptTip,.assessTip{font-size:.87rem}
+ .listTools button,.roundTools button{font-size:.85rem}
+ .reviewText strong{font-size:1.09rem}
+ .gradeButtons button{font-size:.87rem;padding:8px}
+ .roundCard progress{margin-bottom:18px}
+ .roundCard .gradeButtons button{min-height:47px}
+ .promptKo{margin:13px 0 20px}
+ .answerModel{padding:14px}
+ .answerModel strong{font-size:1.2rem}
+ .recordTools button{padding:7px 13px;font-size:.85rem}
+ .spokenStats{font-size:.81rem;padding:12px}
+ .spokenStats b{width:100%}
+ .voiceInfo{max-width:300px;font-size:.78rem;text-wrap:balance}
+}
+@media(max-width:375px){
+ .reviewModes button{font-size:.84rem;gap:4px}
+ .reviewHeading .back{font-size:.8rem;gap:1px}
+ .checkLinks button{font-size:.8rem}
+ .checkLinks svg{width:16px}
+ .checkFilters button{padding-inline:6px;font-size:.75rem}
+ .checkFilters{gap:4px}
+ .recordTools{gap:6px}
+ .recordTools button{padding-inline:10px}
+ .roundTools select{font-size:.82rem;padding-left:10px;padding-right:27px}
+ .reviewSelectors select{font-size:.82rem}
+ .reviewItem{padding:13px}
+ .reviewText{padding-right:43px}
+}

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "tsc --noEmit && node tests/feeds.mjs && node tests/offline.mjs",
+    "test": "tsc --noEmit && node tests/feeds.mjs && node tests/offline.mjs && node tests/review.mjs",
     "refresh": "node scripts/refresh.mjs",
     "dev": "vite preview --outDir docs --host 127.0.0.1"
   },
